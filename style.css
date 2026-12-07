@@ -1,0 +1,516 @@
+
+/* =========================================
+   General settings and colour palette
+   ========================================= */
+
+:root {
+    --accent: #da5d6d;
+    --accent-dark: #a83c4d;
+
+    --background: #faf9f8;
+    --white: #ffffff;
+    --text: #292929;
+    --muted: #666666;
+    --border: #e6e3e1;
+
+    --content-width: 1100px;
+    --navigation-width: 1100px;
+    --navigation-height: 90px;
+    --navigation-padding: 40px;
+    --logo-height: 60px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scrollbar-gutter: stable;
+    scroll-padding-top: 110px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+
+    color: var(--text);
+    background: var(--background);
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent-dark);
+    outline-offset: 5px;
+}
+
+::selection {
+    background: #f5dce0;
+    color: var(--text);
+}
+
+
+/* =========================================
+   Shared navigation bar
+   ========================================= */
+
+#site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    width: 100%;
+    max-width: var(--navigation-width);
+    min-height: var(--navigation-height);
+
+    margin: 0 auto;
+    padding: 10px var(--navigation-padding);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+/* =========================================
+   Navigation logo
+   ========================================= */
+
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    order: 0;
+    flex-shrink: 0;
+
+    padding: 5px 0;
+}
+
+.nav-logo {
+    display: block;
+
+    height: var(--logo-height);
+    width: auto;
+    max-width: 250px;
+
+    object-fit: contain;
+
+    transition: opacity 0.2s ease;
+}
+
+.brand:hover .nav-logo {
+    opacity: 0.8;
+}
+
+
+/* =========================================
+   Navigation links
+   ========================================= */
+
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    order: 1;
+    margin-left: auto;
+
+    gap: 35px;
+}
+
+.nav-links a {
+    display: block;
+    white-space: nowrap;
+
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--muted);
+
+    padding: 7px 0;
+
+    border-bottom: 2px solid transparent;
+
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+}
+
+.nav-links a.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+}
+
+
+/* =========================================
+   General typography
+   ========================================= */
+
+h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.25;
+    font-weight: 500;
+
+    color: var(--text);
+}
+
+h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: var(--text);
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   Homepage
+   ========================================= */
+
+.homepage {
+    width: 100%;
+    max-width: var(--content-width);
+
+    margin: 0 auto;
+    padding: 65px 40px;
+
+    text-align: center;
+}
+
+.homepage h1 {
+    margin: 20px 0 40px;
+}
+
+
+/* =========================================
+   Main study image
+   ========================================= */
+
+.study-image {
+    margin: 35px auto;
+
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.study-image img {
+    display: block;
+
+    width: 100%;
+    max-height: 500px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   Study introduction
+   ========================================= */
+
+.study-introduction {
+    max-width: 800px;
+
+    margin: 45px auto 0;
+}
+
+.study-introduction h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.study-introduction p {
+    font-size: 1rem;
+    line-height: 1.8;
+
+    color: var(--muted);
+}
+
+
+/* =========================================
+   Homepage link
+   ========================================= */
+
+.primary-button {
+    display: inline-block;
+
+    margin-top: 20px;
+    padding: 5px 0;
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    color: var(--accent-dark);
+    border-bottom: 1px solid var(--accent);
+
+    transition: color 0.2s ease;
+}
+
+.primary-button:hover {
+    color: var(--text);
+}
+
+
+/* =========================================
+   Consortium members page
+   ========================================= */
+
+.hero {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.consortium {
+    width: calc(100% - 40px);
+    max-width: var(--content-width);
+
+    margin: 40px auto;
+    padding: 40px;
+}
+
+.consortium h1 {
+    margin-top: 15px;
+    margin-bottom: 35px;
+}
+
+
+/* =========================================
+   Research groups
+   ========================================= */
+
+.research-group {
+    margin-bottom: 28px;
+}
+
+.research-group h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.authors {
+    font-size: 1rem;
+    line-height: 1.9;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   Affiliation superscripts
+   ========================================= */
+
+sup {
+    font-size: 0.68em;
+    vertical-align: super;
+    line-height: 0;
+
+    font-weight: normal;
+    color: inherit;
+}
+
+
+/* =========================================
+   Affiliations
+   ========================================= */
+
+.affiliations {
+    margin-top: 35px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.affiliations h2 {
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+}
+
+.affiliation {
+    display: flex;
+    align-items: baseline;
+
+    gap: 10px;
+
+    font-size: 0.82rem;
+    line-height: 1.6;
+
+    margin-bottom: 7px;
+
+    color: #444444;
+}
+
+.affiliation-number {
+    flex: 0 0 20px;
+    text-align: right;
+}
+
+.affiliation-text {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================================
+   Shared footer
+   ========================================= */
+
+#site-footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+
+    padding: 25px;
+    text-align: center;
+
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   Tablet devices
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    :root {
+        --navigation-padding: 30px;
+    }
+
+    .navbar .nav-links {
+        gap: 25px;
+    }
+
+    .homepage {
+        padding: 45px 30px;
+    }
+
+    .consortium {
+        margin: 30px auto;
+        padding: 30px;
+    }
+
+}
+
+
+/* =========================================
+   Mobile devices
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    :root {
+        --logo-height: 45px;
+        --navigation-height: 70px;
+        --navigation-padding: 20px;
+    }
+
+    .navbar {
+        padding: 10px var(--navigation-padding);
+        gap: 15px;
+    }
+
+    .navbar .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem;
+        white-space: normal;
+    }
+
+    .nav-logo {
+        max-width: 110px;
+    }
+
+    .homepage {
+        padding: 35px 20px;
+    }
+
+    .homepage h1 {
+        font-size: 2rem;
+    }
+
+    .consortium {
+        width: calc(100% - 30px);
+        margin: 15px auto;
+        padding: 20px;
+    }
+
+    .consortium h1 {
+        font-size: 1.8rem;
+    }
+
+    .research-group h2 {
+        font-size: 1.1rem;
+    }
+
+    .study-image img {
+        max-height: 350px;
+    }
+
+    .authors {
+        font-size: 0.95rem;
+    }
+
+    .affiliation {
+        font-size: 0.78rem;
+    }
+
+}
+
+
+/* =========================================
+   Reduced motion accessibility
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none;
+    }
+
+}
